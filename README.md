@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shah Import Export – Website
 
-## Getting Started
+Next.js 16 (App Router) + Tailwind CSS v4 website for **Shah Import Export**
+(India Shah Textile Spare & Tricord Global Private Limited).
 
-First, run the development server:
+## Pages
+
+| Route              | What it is                                                                 |
+| ------------------ | -------------------------------------------------------------------------- |
+| `/`                | Home (design: `design/Shah Import Export Textile Supply Website.png`)      |
+| `/products`        | All products with filters (design: `design/Shah Import Export Product Gallery.png`) |
+| `/products/[slug]` | Product detail – image, OEM details, "Buy on WhatsApp", similar products   |
+| `/about`           | About us, mission, group companies, process                                |
+| `/contact`         | Contact cards + enquiry form                                               |
+
+`/products?category=<slug>` pre-filters the list and scrolls to it.
+The enquiry form (Home + Contact) opens WhatsApp with all filled details.
+
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Favicon & link previews
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `src/app/favicon.ico`, `icon.png`, `apple-icon.png` – generated from the logo by
+  `python scripts/make-icons.py`
+- `src/app/opengraph-image.tsx` – preview image shown when any page link is shared
+  (WhatsApp, Facebook, LinkedIn, X…)
+- `src/app/products/[slug]/opengraph-image.tsx` – per-product preview (photo, name, OEM)
+- **Set `NEXT_PUBLIC_SITE_URL`** (see `.env.example`) to the live domain when hosting anywhere
+  other than Vercel – link previews need absolute image URLs.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Where to edit
 
-## Learn More
+- `src/lib/site.ts` – company names, GST numbers, phone numbers, email, nav links
+- `src/lib/products.ts` – product list (name, OEM numbers, category, application tags, image)
+- `public/images/products/` – product photos (currently cropped from the design mockups,
+  replace with original high-resolution photos using the same file names)
+- `public/images/site/` – hero/background images and logo
+- `scripts/crop-assets.py` – generates the placeholder images from `/design`
+- `scripts/clean-backgrounds.py` – whitens grey/off-white photo backgrounds (run after cropping)
+- Set `cover: true` on a product in `products.ts` when its photo has a real scene background
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+All WhatsApp links (Get a Quote, Buy on WhatsApp, enquiry form) go to the CEO number set in
+`src/lib/site.ts`.
