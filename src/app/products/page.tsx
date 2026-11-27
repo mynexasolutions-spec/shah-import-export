@@ -91,7 +91,7 @@ export default function ProductsPage() {
           <div id="all-products" className="scroll-mt-24 pt-9">
             <Suspense
               fallback={
-                <div className="grid grid-cols-1 gap-5 min-[520px]:grid-cols-2 lg:grid-cols-3">
+                <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
                   {products.slice(0, 6).map((product) => (
                     <ProductCard key={product.slug} product={product} />
                   ))}

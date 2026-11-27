@@ -93,7 +93,7 @@ export default function Home() {
               Browse Textile Spares <ArrowRight className="size-4" />
             </Link>
           </div>
-          <div className="mt-9 grid grid-cols-1 gap-4 min-[520px]:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-9 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {products.slice(0, 4).map((product) => (
               <ProductCard key={product.slug} product={product} showOemLabel={false} />
             ))}

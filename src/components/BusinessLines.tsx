@@ -1,8 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, FileText } from "lucide-react";
+import { ArrowRight, FileText } from "lucide-react";
 import { businessLines, type BusinessLine, type TradeCategory } from "@/lib/catalog";
 import SectionHeading from "./SectionHeading";
+
+const categoryActionClass =
+  "mt-3 inline-flex min-h-10 max-w-full items-center justify-center gap-1.5 self-start rounded-lg bg-brand-700 px-2.5 py-2 text-xs font-bold whitespace-nowrap text-white shadow-sm transition-all hover:bg-brand-900 hover:shadow-md active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 sm:mt-4 sm:min-h-11 sm:gap-2 sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-sm";
 
 function Photo({
   image,
@@ -40,11 +43,10 @@ function CategoryAction({ category }: { category: TradeCategory }) {
         href={category.pdf}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-brand-700 transition-colors hover:text-brand-900 focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+        className={categoryActionClass}
       >
         <FileText className="size-4" aria-hidden="true" />
         See Full Catalog
-        <ArrowUpRight className="size-4" aria-hidden="true" />
       </a>
     );
   }
@@ -53,10 +55,9 @@ function CategoryAction({ category }: { category: TradeCategory }) {
     return (
       <Link
         href={category.href}
-        className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-brand-700 transition-colors hover:text-brand-900 focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+        className={categoryActionClass}
       >
         {category.linkLabel ?? "Explore range"}
-        <ArrowRight className="size-4" aria-hidden="true" />
       </Link>
     );
   }
@@ -129,18 +130,27 @@ export function BusinessLinesDirectory() {
               </div>
 
               <div
-                className={`divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white ${
+                className={`grid grid-cols-2 divide-x divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white ${
                   index % 2 === 1 ? "lg:order-1" : ""
                 }`}
               >
                 {line.categories.map((category) => (
-                  <article key={category.name} className="flex gap-4 p-4 sm:gap-5 sm:p-5">
-                    <div className="relative size-20 shrink-0 overflow-hidden rounded-xl bg-slate-100 sm:size-24">
-                      <Image src={category.image} alt={category.imageAlt} fill sizes="96px" className="object-cover" />
+                  <article
+                    key={category.name}
+                    className="group flex h-full min-w-0 flex-col gap-3 p-3 transition-colors duration-200 hover:bg-brand-50/35 active:bg-brand-50/60 sm:gap-4 sm:p-5"
+                  >
+                    <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-xl bg-slate-100 ring-1 ring-slate-200/70 sm:aspect-[16/10] sm:rounded-2xl">
+                      <Image
+                        src={category.image}
+                        alt={category.imageAlt}
+                        fill
+                        quality={90}
+                        sizes="(min-width: 1024px) 280px, 45vw"
+                        className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03] group-active:scale-[1.01]"
+                      />
                     </div>
-                    <div className="min-w-0 flex-1">
-                      <h3 className="text-base font-bold text-navy-900 sm:text-lg">{category.name}</h3>
-                      {category.examples && <p className="mt-1 text-sm leading-relaxed text-slate-600">{category.examples}</p>}
+                    <div className="flex min-w-0 flex-1 flex-col sm:pt-0.5">
+                      <h3 className="text-sm leading-snug font-bold text-navy-900 sm:text-lg">{category.name}</h3>
                       <CategoryAction category={category} />
                     </div>
                   </article>

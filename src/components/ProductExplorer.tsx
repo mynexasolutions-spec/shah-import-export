@@ -256,7 +256,7 @@ function Explorer({ initialCategory }: { initialCategory: string | null }) {
             </div>
           </div>
         ) : view === "grid" ? (
-          <div className="mt-6 grid grid-cols-1 gap-5 min-[520px]:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3">
             {visible.map((p) => (
               <ProductCard key={p.slug} product={p} />
             ))}
