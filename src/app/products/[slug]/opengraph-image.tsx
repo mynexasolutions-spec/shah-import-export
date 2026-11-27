@@ -3,7 +3,7 @@ import { brand, ogFonts, ogSize, publicImage } from "@/lib/og";
 import { categoryName, getProduct, products } from "@/lib/products";
 import { site } from "@/lib/site";
 
-export const alt = "Shah Import Export – textile machinery spare part";
+export const alt = "Shah Global Trade – textile machinery spare part";
 export const size = ogSize;
 export const contentType = "image/png";
 
@@ -35,7 +35,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             alignItems: "center",
             justifyContent: "center",
             overflow: "hidden",
-            border: `6px solid ${brand.orange}`,
+            border: `6px solid ${brand.accent}`,
           }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -67,7 +67,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             </div>
             <div style={{ display: "flex", flexDirection: "column", lineHeight: 1 }}>
               <span style={{ fontSize: 30, fontWeight: 800, color: "white" }}>SHAH</span>
-              <span style={{ fontSize: 18, fontWeight: 700, color: brand.orange, marginTop: 4 }}>IMPORT EXPORT</span>
+              <span style={{ fontSize: 18, fontWeight: 700, color: brand.accent, marginTop: 4 }}>GLOBAL TRADE</span>
             </div>
           </div>
 
@@ -76,7 +76,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
               style={{
                 fontSize: 22,
                 fontWeight: 700,
-                color: brand.orange,
+                color: brand.accent,
                 background: "rgba(247,132,15,0.15)",
                 padding: "8px 18px",
                 borderRadius: 999,

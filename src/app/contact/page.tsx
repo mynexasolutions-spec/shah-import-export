@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { Mail, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import ContactSection from "@/components/ContactSection";
 import PageHero from "@/components/PageHero";
 import { CompaniesSection } from "@/components/Sections";
@@ -8,7 +8,7 @@ import { WhatsAppIcon } from "@/components/WhatsAppFab";
 import { site, whatsappLink } from "@/lib/site";
 
 const pageDescription =
-  "Contact Shah Import Export for textile machinery spares – call, WhatsApp or email us, or send an enquiry form.";
+  "Contact Shah Global Trade about textiles, food, agricultural products, chemicals, machinery and other catalogue lines.";
 
 export const metadata: Metadata = pageMetadata("Contact Us", pageDescription);
 
@@ -37,6 +37,14 @@ const cards = [
     action: "Start chat",
     external: true,
   },
+  {
+    icon: MapPin,
+    title: "Office",
+    value: site.address,
+    href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`,
+    action: "View location",
+    external: true,
+  },
 ];
 
 export default function ContactPage() {
@@ -45,15 +53,15 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact Us"
         title="Let's Talk"
-        highlight="Spares"
-        subtitle="Call, WhatsApp or email us – or fill the form below and your enquiry reaches our team on WhatsApp with all the details."
-        image="/images/site/gallery-hero.jpg"
+        highlight="Trade"
+        subtitle="Contact us about product catalogues, specifications, quantities, sourcing and export enquiries across our business lines."
+        image="/images/site/world-map.jpg"
         crumbs={[{ label: "Home", href: "/" }, { label: "Contact Us" }]}
       />
 
       {/* Quick contact cards */}
       <section className="relative z-10 -mt-14 pb-4">
-        <div className="container-x grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="container-x grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {cards.map(({ icon: Icon, title, value, href, action, external }) => (
             <a
               key={title}
@@ -76,7 +84,7 @@ export default function ContactPage() {
         id="enquiry"
         title="Send Us an"
         highlight="Enquiry"
-        subtitle="Tell us the part, OEM number and quantity – submitting the form opens WhatsApp with everything filled in."
+        subtitle="Tell us which category you are interested in, along with quantity and destination. The form prepares a message to our team on WhatsApp."
       />
 
       <CompaniesSection />

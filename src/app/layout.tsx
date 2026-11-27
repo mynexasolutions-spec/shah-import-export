@@ -22,35 +22,36 @@ const siteUrl =
     : "http://localhost:3000");
 
 const description =
-  "Shah Import Export – global supplier of textile machinery spares, components and assemblies. India Shah Textile Spare & Tricord Global Private Limited.";
+  "Shah Global Trade connects buyers with Indian product catalogues across textiles, food, agriculture, chemicals, machinery, healthcare and consumer goods.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Shah Import Export | Textile Machinery Spares & Components",
-    template: "%s | Shah Import Export",
+    default: "Shah Global Trade | Multi-Sector Sourcing & Export",
+    template: "%s | Shah Global Trade",
   },
   description,
-  applicationName: "Shah Import Export",
+  applicationName: "Shah Global Trade",
   openGraph: {
     type: "website",
-    siteName: "Shah Import Export",
+    siteName: "Shah Global Trade",
     locale: "en_IN",
-    title: "Shah Import Export | Textile Machinery Spares & Components",
+    title: "Shah Global Trade | Multi-Sector Sourcing & Export",
     description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shah Import Export | Textile Machinery Spares & Components",
+    title: "Shah Global Trade | Multi-Sector Sourcing & Export",
     description,
   },
   keywords: [
     "textile machinery spares",
-    "projectile loom parts",
-    "picking shoe",
-    "brake lining",
-    "projectile gripper",
-    "Shah Import Export",
+    "Indian food export",
+    "fresh vegetables",
+    "agricultural inputs",
+    "industrial chemicals",
+    "Indian spices",
+    "Shah Global Trade",
   ],
 };
 
@@ -61,7 +62,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col font-sans">
+      <body className="flex min-h-full flex-col font-sans" suppressHydrationWarning>
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

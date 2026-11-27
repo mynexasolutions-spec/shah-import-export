@@ -5,11 +5,15 @@
   --color-navy-900: #0a1b2d;
   --color-navy-800: #0f2740;
   --color-navy-700: #163556;
-  --color-brand-50: #fff6ec;
-  --color-brand-100: #ffe8cf;
-  --color-brand-400: #ff9a3c;
-  --color-brand-500: #f7840f;
-  --color-brand-600: #e06f00;
+  --color-brand-50: #ecfdf5;
+  --color-brand-100: #d1fae5;
+  --color-brand-200: #a7f3d0;
+  --color-brand-400: #34d399;
+  --color-brand-500: #047857;
+  --color-brand-600: #065f46;
+  --color-brand-700: #064e3b;
+  --color-brand-900: #022c22;
+  --color-accent: #d97706;
   --color-ink: #0d1b2a;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --shadow-card: 0 1px 2px rgb(13 27 42 / 0.04), 0 8px 24px -8px rgb(13 27 42 / 0.12);
@@ -37,6 +41,21 @@ body {
   overflow-x: clip;
   background: #ffffff;
   color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @utility container-x {

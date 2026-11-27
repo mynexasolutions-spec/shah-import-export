@@ -5,7 +5,7 @@ const sharedImage = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: "Shah Import Export – Textile Machinery Spares & Components",
+  alt: "Shah Global Trade – Multi-Sector Sourcing & Export",
 };
 
 /**
@@ -13,13 +13,13 @@ const sharedImage = {
  * preview image. (A page-level `openGraph` object replaces the parent one, image included.)
  */
 export function pageMetadata(title: string, description: string): Metadata {
-  const shareTitle = `${title} | Shah Import Export`;
+  const shareTitle = `${title} | Shah Global Trade`;
   return {
     title,
     description,
     openGraph: {
       type: "website",
-      siteName: "Shah Import Export",
+      siteName: "Shah Global Trade",
       locale: "en_IN",
       title: shareTitle,
       description,

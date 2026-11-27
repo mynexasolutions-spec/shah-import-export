@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Shah Import Export",
-    short_name: "Shah Import Export",
-    description: "Textile machinery spares, components and assemblies – import & export.",
+    name: "Shah Global Trade",
+    short_name: "Shah Global Trade",
+    description: "Multi-sector product catalogues and import-export enquiries from India.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

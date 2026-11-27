@@ -4,6 +4,7 @@ import { useState } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { WhatsAppIcon } from "./WhatsAppFab";
 import { products } from "@/lib/products";
+import { businessLines } from "@/lib/catalog";
 import { whatsappLink } from "@/lib/site";
 
 const field =
@@ -14,7 +15,7 @@ type Data = Record<"name" | "phone" | "email" | "company" | "product" | "quantit
 
 function buildMessage(d: Data) {
   const lines = [
-    "*New Enquiry – Shah Import Export Website*",
+    "*New Enquiry – Shah Global Trade Website*",
     "",
     `*Name:* ${d.name}`,
     `*Phone:* ${d.phone}`,
@@ -76,22 +77,33 @@ export default function ContactForm() {
       </div>
       <div>
         <label htmlFor="cf-company" className={label}>
-          Company / Mill
+          Company / Organisation
         </label>
         <input id="cf-company" name="company" autoComplete="organization" placeholder="Company name" className={field} />
       </div>
       <div>
         <label htmlFor="cf-product" className={label}>
-          Product Required
+          Product / Category
         </label>
         <select id="cf-product" name="product" defaultValue="" className={field}>
           <option value="">General enquiry</option>
-          {products.map((p) => (
-            <option key={p.slug} value={`${p.name} (OEM ${p.oem.join(" / ")})`}>
-              {p.name}
-            </option>
+          {businessLines.map((line) => (
+            <optgroup key={line.slug} label={line.name}>
+              {line.categories.map((category) => (
+                <option key={category.name} value={`${line.name}: ${category.name}`}>
+                  {category.name}
+                </option>
+              ))}
+            </optgroup>
           ))}
-          <option value="Other part (details in message)">Other part – not listed</option>
+          <optgroup label="Textile machinery spares">
+            {products.map((product) => (
+              <option key={product.slug} value={`${product.name} (OEM ${product.oem.join(" / ")})`}>
+                {product.name}
+              </option>
+            ))}
+          </optgroup>
+          <option value="Other product (details in message)">Other / not listed</option>
         </select>
       </div>
       <div>
@@ -109,7 +121,7 @@ export default function ContactForm() {
           name="message"
           required
           rows={4}
-          placeholder="Tell us the part name, OEM number, machine model or any other details…"
+          placeholder="Share the product name, specification, quantity, destination or other details…"
           className={`${field} resize-y`}
         />
       </div>

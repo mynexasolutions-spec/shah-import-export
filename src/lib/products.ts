@@ -23,44 +23,42 @@ export const categories: Category[] = [
   {
     slug: "picking-parts",
     name: "Picking Parts",
-    image: "/images/products/torsion-rod-cam-disc.jpg",
+    image: "/new_images/presser_foot_1x1.jpg",
     description: "Picking shoes, torsion rods & cam discs for the picking motion.",
   },
   {
     slug: "projectile-parts",
     name: "Projectile Parts",
-    image: "/images/products/projectile-gripper.jpg",
+    image: "/new_images/Gemini_Generated_Image_sy3cw9sy3cw9sy3c.png",
     description: "Grippers, bodies, returners & scissors for projectile looms.",
   },
   {
     slug: "brake-lining",
     name: "Brake & Lining",
-    image: "/images/products/brake-lining.jpg",
+    image: "/new_images/brake_linings_1x1.jpg",
     description: "Durable brake linings for consistent stopping performance.",
   },
   {
     slug: "guide-slide-parts",
     name: "Guide & Slide Parts",
-    image: "/images/products/guide-rail.jpg",
+    image: "/new_images/e028ceb6-267f-49c5-b493-e48a0e0c744e.webp",
     description: "Guide rails, guide teeth & slide pieces for smooth travel.",
   },
   {
     slug: "levers-tappets",
     name: "Levers & Tappets",
-    image: "/images/products/rh-lever.jpg",
+    image: "/new_images/Gemini_Generated_Image_691aqw691aqw691a.png",
     description: "Roller levers, tappets & plunger pickers built to last.",
   },
   {
     slug: "assemblies",
     name: "Assemblies",
-    image: "/images/products/picking-shoe-set.jpg",
+    image: "/new_images/f7e14579-df5b-4372-b130-938e6c53237b.webp",
     description: "Complete picking sets and feeder / opener plate assemblies.",
   },
 ];
 
 export const applications = ["PU", "TW11", "P7100", "P7150", "Upper Plate", "Feeder / Opener"];
-
-const img = (slug: string) => `/images/products/${slug}.jpg`;
 
 export const products: Product[] = [
   {
@@ -70,8 +68,7 @@ export const products: Product[] = [
     category: "picking-parts",
     applications: ["PU", "TW11", "P7100"],
     tags: ["PU / TW11 / P7100"],
-    image: img("picking-shoe"),
-    cover: true,
+    image: "/new_images/presser_foot_1x1.jpg",
     order: 1,
   },
   {
@@ -81,7 +78,7 @@ export const products: Product[] = [
     category: "projectile-parts",
     applications: ["PU"],
     tags: ["PU 911826021"],
-    image: img("projectile-returner"),
+    image: "/new_images/steel_guide_component_1x1.jpg",
     order: 2,
   },
   {
@@ -91,7 +88,7 @@ export const products: Product[] = [
     category: "brake-lining",
     applications: ["PU", "TW11", "P7100"],
     tags: ["PU / TW11 / P7100"],
-    image: img("brake-lining"),
+    image: "/new_images/brake_linings_1x1.jpg",
     order: 3,
   },
   {
@@ -101,7 +98,7 @@ export const products: Product[] = [
     category: "projectile-parts",
     applications: ["PU", "TW11", "P7100"],
     tags: ["PU / TW11 / P7100"],
-    image: img("projectile-gripper"),
+    image: "/new_images/Gemini_Generated_Image_sy3cw9sy3cw9sy3c.png",
     order: 4,
   },
   {
@@ -111,7 +108,8 @@ export const products: Product[] = [
     category: "guide-slide-parts",
     applications: ["PU", "TW11"],
     tags: ["PU / TW11"],
-    image: img("guide-rail"),
+    image: "/new_images/e028ceb6-267f-49c5-b493-e48a0e0c744e.webp",
+    cover: true,
     order: 5,
   },
   {
@@ -121,7 +119,8 @@ export const products: Product[] = [
     category: "assemblies",
     applications: ["PU", "TW11", "P7100", "P7150"],
     tags: ["PU TW11 P7100 P7150"],
-    image: img("picking-shoe-set"),
+    image: "/new_images/f7e14579-df5b-4372-b130-938e6c53237b.webp",
+    cover: true,
     order: 6,
   },
   {
@@ -131,7 +130,7 @@ export const products: Product[] = [
     category: "guide-slide-parts",
     applications: ["Upper Plate"],
     tags: ["Upper Plate Assembly"],
-    image: img("slide-piece"),
+    image: "/new_images/CNC-Machined Slotted Linkage Arm.png",
     order: 7,
   },
   {
@@ -141,7 +140,7 @@ export const products: Product[] = [
     category: "assemblies",
     applications: ["Feeder / Opener"],
     tags: ["Feeder / Opener"],
-    image: img("feeder-opener-plate"),
+    image: "/new_images/9602d849-afd3-446e-820b-4199092863fa.webp",
     order: 8,
   },
   {
@@ -151,7 +150,7 @@ export const products: Product[] = [
     category: "projectile-parts",
     applications: ["P7150"],
     tags: ["Projectile", "Complete"],
-    image: img("projectile-scissors"),
+    image: "/new_images/8aa9a111-f283-4824-b1df-c1bfd22eff02.webp",
     cover: true,
     order: 9,
   },
@@ -162,7 +161,7 @@ export const products: Product[] = [
     category: "picking-parts",
     applications: ["PU", "P7100"],
     tags: ["Torsion", "Switch Wheel"],
-    image: img("torsion-rod-cam-disc"),
+    image: "/new_images/Bronze Splined Pulley Flange.png",
     order: 10,
   },
   {
@@ -172,7 +171,7 @@ export const products: Product[] = [
     category: "projectile-parts",
     applications: ["PU", "TW11"],
     tags: ["Projectile", "Gripper"],
-    image: img("projectile-body"),
+    image: "/new_images/Gemini_Generated_Image_vsyi3gvsyi3gvsyi.png",
     order: 11,
   },
   {
@@ -182,8 +181,7 @@ export const products: Product[] = [
     category: "guide-slide-parts",
     applications: ["TW11", "P7100"],
     tags: ["Guide", "Guide Assembly"],
-    image: img("guide-tooth"),
-    cover: true,
+    image: "/new_images/Golden Triangular Loop Brackets.png",
     order: 12,
   },
   {
@@ -193,7 +191,7 @@ export const products: Product[] = [
     category: "levers-tappets",
     applications: ["P7100"],
     tags: ["Lever", "Tappet Roller"],
-    image: img("roller-lever"),
+    image: "/new_images/Gemini_Generated_Image_691aqw691aqw691a.png",
     cover: true,
     order: 13,
   },
@@ -204,7 +202,7 @@ export const products: Product[] = [
     category: "levers-tappets",
     applications: ["PU", "TW11"],
     tags: ["Picking", "PU / TW11"],
-    image: img("rh-lever"),
+    image: "/new_images/Cream Bent Rod Bracket with Dual Pads.png",
     order: 14,
   },
 ];
@@ -221,7 +219,7 @@ export const productHref = (p: Product) => `/products/${p.slug}`;
 /** Short description built from the product data (replace with real copy when available). */
 export function productDescription(p: Product) {
   const oem = p.oem[0] === "Complete Set" ? "supplied as a complete set" : `OEM part no. ${p.oem.join(" / ")}`;
-  return `${p.name} (${oem}) – a precision replacement spare for projectile weaving machines, used on ${p.applications.join(", ")} applications. Every part is inspected before dispatch and shipped worldwide by Shah Import Export.`;
+  return `${p.name} (${oem}) is listed for ${p.applications.join(", ")} applications. Confirm the machine compatibility, current availability and commercial details with our team before ordering.`;
 }
 
 /** Same-category products first, then the rest, excluding the current product. */
@@ -235,6 +233,6 @@ export function similarProducts(p: Product, limit = 4) {
 
 /** WhatsApp text used when buying / enquiring about a product. */
 export const productEnquiry = (p: Product, qty?: number) =>
-  `Hello Shah Import Export, I want to buy:\n\n*${p.name}*\nOEM: ${p.oem.join(" / ")}${
+  `Hello Shah Global Trade, I want to buy:\n\n*${p.name}*\nOEM: ${p.oem.join(" / ")}${
     qty ? `\nQuantity: ${qty}` : ""
   }\n\nPlease share price and availability.`;

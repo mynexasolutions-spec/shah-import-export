@@ -2,81 +2,75 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  Award,
   Boxes,
-  Globe,
-  Handshake,
-  Settings,
-  Truck,
+  ClipboardCheck,
+  Factory,
+  FileText,
+  MessageCircle,
+  PackageCheck,
+  Sprout,
+  Wheat,
 } from "lucide-react";
-import ProductCard from "@/components/ProductCard";
-import CategoryGrid from "@/components/CategoryCard";
+import { BusinessLinesPreview } from "@/components/BusinessLines";
 import ContactSection from "@/components/ContactSection";
+import ProductCard from "@/components/ProductCard";
 import SectionHeading from "@/components/SectionHeading";
-import { GlobalNetworkSection, WhyChooseSection } from "@/components/Sections";
+import { CompaniesSection, GlobalNetworkSection, WhyChooseSection } from "@/components/Sections";
 import { products } from "@/lib/products";
 
-const heroFeatures = [
-  { icon: Award, label: "Quality Assured" },
-  { icon: Boxes, label: "Wide Product Range" },
-  { icon: Globe, label: "Global Supply" },
+const steps = [
+  { icon: FileText, title: "Choose a range", text: "Browse business lines and their published catalogues." },
+  { icon: MessageCircle, title: "Share the brief", text: "Send the product, quantity, destination and key specifications." },
+  { icon: ClipboardCheck, title: "Confirm the details", text: "Discuss availability, commercial terms and any required documentation." },
+  { icon: PackageCheck, title: "Plan fulfilment", text: "Review suitable packing and shipment options for the order." },
 ];
 
-const aboutFeatures = [
-  { icon: Handshake, label: "Trusted Partner" },
-  { icon: Settings, label: "Quality Products" },
-  { icon: Truck, label: "On-Time Delivery" },
-];
-
-const stats = [
-  { value: "14+", label: "Key Products" },
-  { value: "6+", label: "Product Categories" },
-  { value: "2", label: "Group Companies" },
-  { value: "Global", label: "Export Supply" },
+const supplyAreas = [
+  { icon: Factory, label: "Textiles & apparel" },
+  { icon: Wheat, label: "Food & ingredients" },
+  { icon: Sprout, label: "Agri & crop inputs" },
+  { icon: Boxes, label: "Industry & lifestyle" },
 ];
 
 export default function Home() {
   return (
     <>
-      {/* ───────── Hero ───────── */}
       <section className="relative isolate overflow-hidden bg-navy-900 text-white">
-        <div className="absolute inset-0 -z-20 lg:left-auto lg:w-[62%]">
+        <div className="absolute inset-0 -z-20 lg:left-auto lg:w-[58%]">
           <Image
-            src="/images/site/hero-loom.jpg"
-            alt="Weaving loom in a textile mill"
+            src="/images/site/world-map.jpg"
+            alt=""
             fill
             priority
-            sizes="(min-width: 1024px) 62vw, 100vw"
+            sizes="(min-width: 1024px) 58vw, 100vw"
             className="object-cover object-center"
           />
         </div>
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-navy-900/85 via-navy-900/75 to-navy-900 lg:bg-gradient-to-r lg:from-navy-900 lg:from-40% lg:via-navy-900/80 lg:to-navy-900/10" />
-
-        <div className="container-x flex min-h-[640px] flex-col justify-center py-20 sm:min-h-[680px] lg:min-h-[720px]">
-          <div className="max-w-2xl animate-fade-up">
-            <p className="text-sm font-bold tracking-[0.25em] text-slate-200 uppercase sm:text-base">
-              Global Supplier of
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-navy-900/90 via-navy-900/85 to-navy-900 lg:bg-gradient-to-r lg:from-navy-900 lg:from-35% lg:via-navy-900/75 lg:to-navy-900/15" />
+        <div className="container-x flex min-h-[600px] flex-col justify-center py-20 sm:min-h-[660px] lg:min-h-[700px]">
+          <div className="max-w-3xl">
+            <p className="eyebrow flex items-center gap-3 text-brand-400">
+              India-based · Multi-category trade <span className="h-px w-12 bg-brand-400" />
             </p>
-            <h1 className="mt-4 text-4xl leading-[1.08] font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
-              Textile Machinery Spares <span className="text-brand-500">&amp; Components</span>
+            <h1 className="mt-5 max-w-3xl text-4xl leading-[1.08] font-extrabold tracking-tight sm:text-5xl lg:text-7xl">
+              From Indian supply to <span className="text-brand-400">global opportunity.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              Reliable import-export solutions for high-quality textile spare parts, components and
-              assemblies. Serving textile manufacturers and mills worldwide.
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+              Source textiles, foods, vegetable and crop inputs, industrial materials, healthcare products
+              and lifestyle goods through one organised catalogue-led partner.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/products" className="btn-primary px-6 py-3">
-                Explore Products <ArrowRight className="size-4" />
+              <Link href="/products" className="btn-primary px-6 py-3.5">
+                Explore Business Lines <ArrowRight className="size-4" />
               </Link>
-              <Link href="/contact" className="btn-ghost px-6 py-3">
-                Contact Us
+              <Link href="/contact" className="btn-ghost px-6 py-3.5">
+                Request a Quote
               </Link>
             </div>
-            <ul className="mt-12 grid grid-cols-3 gap-3 sm:flex sm:gap-0 sm:divide-x sm:divide-white/15">
-              {heroFeatures.map(({ icon: Icon, label }) => (
-                <li key={label} className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:px-6 sm:whitespace-nowrap sm:first:pl-0">
-                  <Icon className="size-8 shrink-0 text-brand-500" strokeWidth={1.6} />
-                  <span className="text-sm leading-tight font-semibold sm:text-base">{label}</span>
+            <ul className="mt-12 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/15 pt-5 text-sm font-semibold text-slate-200 sm:gap-x-8">
+              {supplyAreas.map(({ icon: Icon, label }) => (
+                <li key={label} className="flex items-center gap-2">
+                  <Icon className="size-4 text-brand-400" /> {label}
                 </li>
               ))}
             </ul>
@@ -84,114 +78,62 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ───────── About ───────── */}
-      <section className="bg-slate-50/70 py-20 sm:py-24">
-        <div className="container-x grid items-center gap-14 lg:grid-cols-2">
-          <div>
-            <h2 className="text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
-              About <span className="text-brand-500">Shah Import Export</span>
-            </h2>
-            <span className="mt-4 block h-1 w-14 rounded-full bg-brand-500" />
-            <p className="mt-6 text-base leading-relaxed text-slate-700 sm:text-lg">
-              Shah Import Export is a trusted import-export house specializing in textile machinery
-              spares, components and assemblies. With a focus on quality, reliability and timely
-              delivery, we support textile manufacturers, mills and OEMs with a wide range of critical
-              spares.
-            </p>
-            <p className="mt-4 text-base leading-relaxed text-slate-700 sm:text-lg">
-              From picking shoes and projectile grippers to brake linings, guide rails and complete
-              assemblies — we source, inspect and ship parts that keep your looms running.
-            </p>
-            <Link href="/about" className="btn-primary mt-7">
-              Know More About Us <ArrowRight className="size-4" />
-            </Link>
-            <ul className="mt-8 grid grid-cols-3 gap-3 sm:gap-4">
-              {aboutFeatures.map(({ icon: Icon, label }) => (
-                <li
-                  key={label}
-                  className="flex flex-col items-center rounded-2xl bg-brand-50 px-2 py-5 text-center transition-colors hover:bg-brand-100"
-                >
-                  <Icon className="size-9 text-brand-500" strokeWidth={1.7} />
-                  <span className="mt-3 text-sm font-semibold text-navy-900 sm:text-base">{label}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+      <BusinessLinesPreview />
 
-          <div className="relative mx-auto w-full max-w-xl pr-4 pb-4 sm:pr-6 sm:pb-6">
-            <div className="absolute right-0 bottom-0 h-3/5 w-3/5 rounded-3xl bg-brand-500" />
-            <div className="absolute -bottom-0 -left-0 h-24 w-24 rounded-2xl bg-brand-500/15" />
-            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border-4 border-white shadow-2xl">
-              <Image
-                src="/images/site/about-mill.jpg"
-                alt="Textile mill with fabric roll on a loom"
-                fill
-                sizes="(min-width: 1024px) 560px, 100vw"
-                className="object-cover"
-              />
-            </div>
-          </div>
-        </div>
-
-        <div className="container-x mt-16">
-          <dl className="grid grid-cols-2 gap-4 rounded-3xl bg-white p-6 shadow-card sm:p-8 md:grid-cols-4">
-            {stats.map((s) => (
-              <div key={s.label} className="text-center">
-                <dt className="sr-only">{s.label}</dt>
-                <dd className="text-3xl font-extrabold text-brand-500 sm:text-4xl">{s.value}</dd>
-                <dd className="mt-1 text-sm font-medium text-slate-600 sm:text-base">{s.label}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* ───────── Featured products ───────── */}
-      <section className="relative isolate overflow-hidden bg-navy-900 py-20 sm:py-24">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(247,132,15,0.12),transparent_55%)]" />
+      <section className="py-20 sm:py-24" id="textile-spares">
         <div className="container-x">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
-              eyebrow="Our Products"
-              title="Featured"
-              highlight="Products"
-              subtitle="A wide range of critical textile machinery spares and components."
-              dark
+              eyebrow="Specialist Desk"
+              title="Textile machinery"
+              highlight="spares"
+              subtitle="For loom teams that need a focused route to components, OEM references and direct enquiry support."
             />
-            <Link href="/products" className="btn-ghost shrink-0 self-start sm:self-auto">
-              View All Products <ArrowRight className="size-4" />
+            <Link href="/products?category=picking-parts#all-products" className="btn-outline shrink-0 self-start sm:self-auto">
+              Browse Textile Spares <ArrowRight className="size-4" />
             </Link>
           </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-5 min-[520px]:grid-cols-2 lg:grid-cols-4">
-            {products.slice(0, 8).map((p) => (
-              <ProductCard key={p.slug} product={p} showOemLabel={false} />
+          <div className="mt-9 grid grid-cols-1 gap-4 min-[520px]:grid-cols-2 lg:grid-cols-4">
+            {products.slice(0, 4).map((product) => (
+              <ProductCard key={product.slug} product={product} showOemLabel={false} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* ───────── Categories ───────── */}
-      <section className="relative bg-slate-50/70 py-20 sm:py-24">
+      <section className="bg-slate-50 py-20 sm:py-24">
         <div className="container-x">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-            <SectionHeading
-              eyebrow="What We Supply"
-              title="Product"
-              highlight="Categories"
-              subtitle="Six focused ranges of loom spares – pick a category to see every part, OEM number and application."
-            />
-            <Link href="/products" className="btn-outline shrink-0 self-start sm:self-auto">
-              Explore All Categories <ArrowRight className="size-4" />
-            </Link>
-          </div>
-          <CategoryGrid />
+          <SectionHeading
+            eyebrow="A Clear Enquiry Process"
+            title="From catalogue"
+            highlight="to conversation"
+            subtitle="Start with a category, then share the information needed to discuss your order."
+          />
+          <ol className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map(({ icon: Icon, title, text }, index) => (
+              <li key={title} className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+                <div className="flex items-center justify-between">
+                  <span className="grid size-11 place-items-center rounded-xl bg-brand-50 text-brand-700">
+                    <Icon className="size-5" />
+                  </span>
+                  <span className="text-sm font-bold tracking-widest text-slate-400">0{index + 1}</span>
+                </div>
+                <h3 className="mt-5 text-lg font-bold text-navy-900">{title}</h3>
+                <p className="mt-2 text-base leading-relaxed text-slate-600">{text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
       <WhyChooseSection />
       <GlobalNetworkSection />
-      <ContactSection />
+      <CompaniesSection />
+      <ContactSection
+        title="Start a"
+        highlight="Trade Enquiry"
+        subtitle="Tell us what you are looking for, how much you need and where it needs to go. Our team will follow up to confirm the details."
+      />
     </>
   );
 }

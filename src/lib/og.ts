@@ -8,7 +8,7 @@ export async function publicImage(path: string) {
   cacheLife("max");
   const data = await readFile(join(process.cwd(), "public", path));
   const ext = path.split(".").pop()?.toLowerCase();
-  const mime = ext === "png" ? "image/png" : "image/jpeg";
+  const mime = ext === "png" ? "image/png" : ext === "webp" ? "image/webp" : "image/jpeg";
   return `data:${mime};base64,${data.toString("base64")}`;
 }
 
@@ -38,6 +38,6 @@ export async function ogFonts() {
 
 export const brand = {
   navy: "#0a1b2d",
-  orange: "#f7840f",
+  accent: "#34d399",
   slate: "#cbd5e1",
 };

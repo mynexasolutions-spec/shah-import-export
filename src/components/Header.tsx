@@ -9,7 +9,7 @@ import { WhatsAppIcon } from "./WhatsAppFab";
 import Logo from "./Logo";
 import { lockScroll, scrollToTop, unlockScroll } from "@/lib/scroll";
 import { navLinks, site, whatsappLink } from "@/lib/site";
-import { categories, categoryCount, products } from "@/lib/products";
+import { businessLines } from "@/lib/catalog";
 
 /** Small square product thumbnail used in the Products menus. */
 function Thumb({ src, size = "size-11" }: { src: string; size?: string }) {
@@ -82,7 +82,7 @@ export default function Header() {
                     <ChevronDown className="size-4 transition-transform group-hover:rotate-180" />
                     {isActive(link) && <span className="absolute inset-x-0 bottom-4 h-0.5 rounded-full bg-brand-500" />}
                   </Link>
-                  <div className="invisible absolute top-full left-1/2 w-80 -translate-x-1/2 translate-y-2 rounded-2xl border border-slate-100 bg-white p-2 opacity-0 shadow-card transition-all group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                  <div className="invisible absolute top-full left-1/2 max-h-[70vh] w-80 -translate-x-1/2 translate-y-2 overflow-y-auto rounded-2xl border border-slate-100 bg-white p-2 opacity-0 shadow-card transition-all group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                     <Link
                       href="/products"
                       className="group/item mb-1 flex items-center gap-3 rounded-xl bg-navy-900 p-2 pr-3 text-white transition-colors hover:bg-brand-500"
@@ -91,22 +91,22 @@ export default function Header() {
                         <LayoutGrid className="size-5" />
                       </span>
                       <span className="flex-1">
-                        <span className="block text-base font-semibold">All Products</span>
-                        <span className="block text-sm text-white/70">{products.length} items</span>
+                        <span className="block text-base font-semibold">All Business Lines</span>
+                        <span className="block text-sm text-white/70">Browse our full portfolio</span>
                       </span>
                       <ChevronRight className="size-4 transition-transform group-hover/item:translate-x-0.5" />
                     </Link>
-                    {categories.map((c) => (
+                    {businessLines.map((line) => (
                       <Link
-                        key={c.slug}
-                        href={`/products?category=${c.slug}`}
+                        key={line.slug}
+                        href={`/products#${line.slug}`}
                         className="group/item flex items-center gap-3 rounded-xl p-2 pr-3 text-slate-700 transition-colors hover:bg-brand-50 hover:text-brand-600"
                       >
-                        <Thumb src={c.image} />
+                        <Thumb src={line.image} />
                         <span className="flex-1">
-                          <span className="block text-base font-semibold">{c.name}</span>
+                          <span className="block text-base font-semibold">{line.name}</span>
                           <span className="block text-sm text-slate-500">
-                            {categoryCount(c.slug)} {categoryCount(c.slug) === 1 ? "item" : "items"}
+                            {line.categories.length} categories
                           </span>
                         </span>
                         <ChevronRight className="size-4 text-slate-300 transition-all group-hover/item:translate-x-0.5 group-hover/item:text-brand-500" />
@@ -181,15 +181,15 @@ export default function Header() {
                 </Link>
                 {link.dropdown && (
                   <div className="grid grid-cols-2 gap-2 pb-4">
-                    {categories.map((c) => (
+                    {businessLines.map((line) => (
                       <Link
-                        key={c.slug}
-                        href={`/products?category=${c.slug}`}
+                        key={line.slug}
+                        href={`/products#${line.slug}`}
                         onClick={() => setOpen(false)}
-                        className="flex items-center gap-2.5 rounded-xl border border-slate-100 bg-white p-1.5 pr-2 text-sm leading-tight font-semibold text-slate-700 active:bg-brand-50"
+                        className="flex min-h-12 items-center gap-2.5 rounded-xl border border-slate-100 bg-white p-1.5 pr-2 text-sm leading-tight font-semibold text-slate-700 active:bg-brand-50"
                       >
-                        <Thumb src={c.image} size="size-10" />
-                        {c.name}
+                        <Thumb src={line.image} size="size-10" />
+                        {line.name}
                       </Link>
                     ))}
                   </div>

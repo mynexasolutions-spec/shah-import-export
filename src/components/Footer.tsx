@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 const quickLinks = [
   { href: "/", label: "Home" },
-  { href: "/products", label: "Products" },
+  { href: "/products", label: "Business Lines" },
   { href: "/about", label: "About Us" },
   { href: "/contact", label: "Contact" },
 ];
@@ -17,8 +17,7 @@ export default function Footer() {
         <div>
           <Logo dark />
           <p className="mt-5 max-w-xs text-base leading-relaxed text-slate-400">
-            Global supply of textile machinery spares and components with a commitment to quality and
-            reliability.
+            An India-based sourcing and export partner connecting buyers with organised product catalogues across sectors.
           </p>
         </div>
 
@@ -72,15 +71,15 @@ export default function Footer() {
 
       <div className="border-t border-white/10">
         <div className="container-x flex flex-col items-center justify-between gap-3 pt-5 pb-40 text-sm sm:pr-24 sm:pb-5 lg:pr-28 text-slate-500 sm:flex-row">
-          <p>© 2026 Shah Import Export. All rights reserved.</p>
+          <p>© 2026 Shah Global Trade. All rights reserved.</p>
           <p className="flex flex-wrap justify-center gap-x-3 gap-y-1">
             <span>Import</span>
             <span className="text-slate-700">|</span>
             <span>Export</span>
             <span className="text-slate-700">|</span>
-            <span>Textile Spares</span>
+            <span>Food &amp; Agriculture</span>
             <span className="text-slate-700">|</span>
-            <span>Global Supply</span>
+            <span>Industrial &amp; Consumer Goods</span>
           </p>
         </div>
       </div>

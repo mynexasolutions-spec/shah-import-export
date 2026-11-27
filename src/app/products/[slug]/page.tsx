@@ -27,15 +27,15 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
   return {
     title,
     description,
-    openGraph: { type: "website", siteName: "Shah Import Export", title, description },
+    openGraph: { type: "website", siteName: "Shah Global Trade", title, description },
     twitter: { card: "summary_large_image", title, description },
   };
 }
 
 const assurances = [
-  { icon: ShieldCheck, title: "Quality Checked", text: "Inspected before dispatch" },
-  { icon: Globe, title: "Worldwide Shipping", text: "Export & import support" },
-  { icon: Headset, title: "Quick Support", text: "Direct on WhatsApp" },
+  { icon: ShieldCheck, title: "Reference details", text: "OEM and application listed" },
+  { icon: Globe, title: "Export enquiry", text: "Discuss destination and shipment" },
+  { icon: Headset, title: "Direct contact", text: "Reach our team on WhatsApp" },
 ];
 
 export default async function ProductPage({ params }: PageProps<"/products/[slug]">) {
@@ -181,7 +181,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
                   Need a different part or <span className="text-brand-500">bulk quantity?</span>
                 </h2>
                 <p className="mt-2 text-base text-slate-300">
-                  Share the OEM number or a photo – we source a wide range of textile machinery spares.
+                  Share the OEM number, machine model, quantity or a photo so we can review the requirement.
                 </p>
               </div>
             </div>

@@ -1,13 +1,13 @@
 import Image from "next/image";
-import { Boxes, CircleCheck, Factory, Globe, Headset } from "lucide-react";
+import { Boxes, FileCheck2, Factory, Globe, Headset } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import { site } from "@/lib/site";
 
 const reasons = [
-  { icon: CircleCheck, title: "Genuine Parts", text: "Quality and reliable textile spares." },
-  { icon: Boxes, title: "Wide Range", text: "Extensive product portfolio." },
-  { icon: Globe, title: "Global Reach", text: "Serving customers worldwide." },
-  { icon: Headset, title: "Dedicated Support", text: "Quick and professional assistance." },
+  { icon: FileCheck2, title: "Clear catalogues", text: "Start with a defined line, category and reference PDF." },
+  { icon: Boxes, title: "Multiple sectors", text: "Textiles, food, agri inputs, industry, healthcare and lifestyle." },
+  { icon: Globe, title: "Export coordination", text: "Discuss documentation and shipment options for your destination." },
+  { icon: Headset, title: "Direct communication", text: "Reach the team by phone, email or WhatsApp." },
 ];
 
 export function WhyChooseSection() {
@@ -40,18 +40,18 @@ export function GlobalNetworkSection() {
       <div className="container-x grid items-center gap-8 py-16 lg:grid-cols-[0.8fr_1.2fr] lg:py-20">
         <div>
           <span className="block h-1 w-10 rounded-full bg-brand-500" />
-          <p className="eyebrow mt-4">A Global Supply Network</p>
+          <p className="eyebrow mt-4">Trade from India</p>
           <h2 className="mt-3 text-3xl leading-tight font-extrabold text-white sm:text-4xl lg:text-5xl">
-            Serving the Textile Industry <span className="text-brand-500">Worldwide</span>
+            One source for <span className="text-brand-400">many trade lanes</span>
           </h2>
           <p className="mt-5 max-w-md text-base text-slate-300 sm:text-lg">
-            Exporting high-quality textile spares &amp; components to clients across major markets.
+            Based in Bhilwara, Rajasthan. Share your product category, specification and destination to discuss a suitable trade enquiry.
           </p>
         </div>
         <div className="relative aspect-[12/5] w-full">
           <Image
             src="/images/site/world-map.jpg"
-            alt="World map showing export routes from India"
+            alt="Illustrative world map with routes from India"
             fill
             sizes="(min-width: 1024px) 60vw, 100vw"
             className="object-cover [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_75%)]"
@@ -70,8 +70,9 @@ export function CompaniesSection() {
       <div className="container-x">
         <SectionHeading
           eyebrow="Our Group"
-          title="Our Companies"
-          subtitle="Two specialized entities, serving the global textile industry."
+          title="The businesses behind"
+          highlight="the range"
+          subtitle="A textile-spares business and a diversified trading company, together representing the group's published product portfolio."
           dark
         />
         <div className="mt-10 grid gap-6 md:grid-cols-2">
